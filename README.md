@@ -149,7 +149,7 @@ Check a path before you commit it with `git check-ignore -v <path>`. It prints t
 - Check the Sources list in a briefing now and then, and confirm the filter matches only newsletters.
 - When you change the script, bump `VERSION` at the top, in the format `v1.YYYYMMDD.N`. Every digest ends with that version, so you can tell whether the pasted copy is current.
 - Every digest ends with a small gray link to the project page. To change it, edit `footerUrl` in `CONFIG`.
-- To test the email formatting, run `rspec` in this folder. There is no Gemfile, so do not use `bundle exec`. The specs need Ruby, RSpec, and Node.js. They run `src/Code.gs` with stubbed Google services, so they send no mail and call no API.
+- To test the email formatting, run `bundle install` once, then `bundle exec rspec` in this folder. The Gemfile pins RSpec to 3.12 or later, within the 3.x line. The specs need Ruby 3.3, Bundler, and Node.js. They run `src/Code.gs` with stubbed Google services, so they send no mail and call no API.
 
 ## Future work
 

@@ -149,7 +149,31 @@ Check a path before you commit it with `git check-ignore -v <path>`. It prints t
 - Check the Sources list in a briefing now and then, and confirm the filter matches only newsletters.
 - When you change the script, bump `VERSION` at the top, in the format `v1.YYYYMMDD.N`. Every digest ends with that version, so you can tell whether the pasted copy is current.
 - Every digest ends with a small gray link to the project page. To change it, edit `footerUrl` in `CONFIG`.
-- To test the email formatting, run `bundle install` once, then `bundle exec rspec` in this folder. The Gemfile pins RSpec to 3.12 or later, within the 3.x line. The specs need Ruby 3.3, Bundler, and Node.js. They run `src/Code.gs` with stubbed Google services, so they send no mail and call no API.
+- To test the email formatting, see [Testing](#testing).
+
+## Testing
+
+The specs in `spec/briefing_spec.rb` check the email formatting in `src/Code.gs`. Each spec runs the script under Node.js with stubbed Google services (`Session`, `Utilities`, `Logger`, and `MailApp`). The specs send no mail and call no API.
+
+Install the gems once:
+
+```sh
+bundle install
+```
+
+Run the specs from the project folder:
+
+```sh
+bundle exec rspec
+```
+
+Notes:
+
+- Ruby must be 3.3.x, because the Gemfile sets `ruby '~> 3.3.0'`.
+- Node.js must be on the PATH. Each spec starts `node`.
+- The Gemfile pins `rspec` to `~> 3.12`. `Gemfile.lock` is committed, so every machine resolves the same gems.
+- After you change the Gemfile, run `bundle update rspec` and commit the updated `Gemfile.lock`.
+- Run the specs after each change to `src/Code.gs` and before you bump `VERSION`.
 
 ## Future work
 
